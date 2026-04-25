@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Captação de Conteúdo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #FF6A00;
+    --orange-dim: #FF6A0022;
+    --orange-border: #FF6A0055;
+    --bg: #0b0b0b;
+    --surface: #111111;
+    --surface2: #161616;
+    --border: #1f1f1f;
+    --border2: #2a2a2a;
+    --text: #f2f2f2;
+    --muted: #888;
+    --faint: #444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    background: rgba(11,11,11,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .nav-logo span { color: var(--orange); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .nav-tag {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .nav-date {
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 5rem;
+    position: relative;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,106,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,106,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(255,106,0,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-border);
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title em {
+    color: var(--orange);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .hero-scroll span { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(180deg, var(--orange), transparent);
+    animation: scrollLine 2s infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 5%, var(--orange) 50%, transparent 95%);
+    opacity: 0.35;
+    margin: 0;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    padding: 5rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+  .section-header.center { text-align: center; }
+
+  .eyebrow {
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--orange);
+  }
+  .section-header.center .eyebrow { justify-content: center; }
+  .section-header.center .eyebrow::before { display: none; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 500px;
+  }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  /* ─── PLANS ─── */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .plan-card:hover {
+    transform: translateY(-4px);
+  }
+  .plan-card.featured {
+    border-color: var(--orange);
+    background: linear-gradient(135deg, #150900 0%, #111 60%);
+  }
+  .plan-card.featured::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,106,0,0.08), transparent);
+    pointer-events: none;
+  }
+
+  .plan-rec {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--orange);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .plan-num {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .plan-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2rem;
+  }
+
+  .plan-price-block {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-price-label {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .plan-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .plan-price-per {
+    font-size: 13px;
+    color: var(--faint);
+    margin-top: 4px;
+  }
+
+  .plan-items-label {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 0.85rem;
+  }
+  .plan-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .plan-item-text {
+    font-size: 14px;
+    color: #bbb;
+    line-height: 1.5;
+  }
+
+  .plan-sep { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  .plan-delivery-label {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .pill {
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-border);
+    color: var(--orange);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .plan-tip {
+    background: rgba(0,0,0,0.4);
+    border-left: 2px solid var(--orange);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ─── EQUIPMENT ─── */
+  .equip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .equip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    transition: border-color 0.3s;
+  }
+  .equip-card:hover { border-color: var(--orange-border); }
+
+  .equip-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .equip-label {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .equip-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+  .equip-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── PROCESS ─── */
+  .steps {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--orange-border);
+    background: var(--orange-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange);
+    flex-shrink: 0;
+  }
+
+  .step-connector {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    min-height: 20px;
+    margin: 6px 0;
+  }
+  .step:last-child .step-connector { display: none; }
+
+  .step-body {
+    padding-bottom: 2.5rem;
+    flex: 1;
+  }
+
+  .step-tag {
+    font-size: 11px;
+    color: var(--faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 5rem 2rem 6rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 24px;
+    padding: 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 5%, var(--orange) 50%, transparent 95%);
+  }
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(255,106,0,0.07), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--orange);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .cta-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+  .cta-btn svg { width: 16px; height: 16px; }
+
+  .cta-notice {
+    margin-top: 1.5rem;
+    font-size: 12px;
+    color: var(--faint);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--faint);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-right { gap: 0.75rem; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .equip-grid { grid-template-columns: 1fr; }
+    .section { padding: 3.5rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">conteúdo <span>pro</span></div>
+  <div class="nav-right">
+    <span class="nav-tag">Proposta Comercial</span>
+    <span class="nav-date">Abril 2026</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-badge">Captação Profissional de Conteúdo</div>
+
+  <h1 class="hero-title">
+    Conteúdo que<br><em>converte.</em><br>Presença que vende.
+  </h1>
+
+  <p class="hero-sub">
+    Uma proposta pensada para transformar a sua marca em referência digital — com consistência, qualidade e estratégia visual.
+  </p>
+
+  <div class="hero-scroll">
+    <span>role</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLANS -->
+<section class="section" id="planos">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="eyebrow">Planos disponíveis</div>
+      <h2 class="section-title">Escolha seu formato ideal</h2>
+      <p class="section-sub">Do teste ao crescimento consistente — há uma opção para cada momento do seu negócio.</p>
+    </div>
+
+    <div class="plans-grid">
+      <!-- PLANO 1 -->
+      <div class="plan-card">
+        <div class="plan-num">Proposta 01</div>
+        <div class="plan-title">Captação Avulsa</div>
+        <div class="plan-price-block">
+          <div class="plan-price-label">Investimento</div>
+          <div class="plan-price">R$ 650</div>
+          <div class="plan-price-per">por captação</div>
+        </div>
+
+        <div class="plan-items-label">O que está incluso</div>
+        <div class="plan-item"><div class="plan-dot"></div><div class="plan-item-text">Até 2h de captação no local</div></div>
+        <div class="plan-item"><div class="plan-dot"></div><div class="plan-item-text">Captação de vídeos e fotos conforme necessidade</div></div>
+        <div class="plan-item"><div class="plan-dot"></div><div class="plan-item-text">Direcionamento durante a gravação</div></div>
+
+        <div class="plan-sep"></div>
+        <div class="plan-delivery-label">Entrega</div>
+        <div class="pills">
+          <span class="pill">6 reels editados</span>
+          <span class="pill">10 fotos tratadas</span>
+        </div>
+
+        <div class="plan-tip">Porta de entrada perfeita para testar o formato e ver resultados reais antes de se comprometer.</div>
+      </div>
+
+      <!-- PLANO 2 -->
+      <div class="plan-card featured">
+        <div class="plan-rec">Recomendado</div>
+        <div class="plan-num">Proposta 02</div>
+        <div class="plan-title">Captação Mensal</div>
+        <div class="plan-price-block">
+          <div class="plan-price-label">Investimento</div>
+          <div class="plan-price">R$ 1.100</div>
+          <div class="plan-price-per">por mês</div>
+        </div>
+
+        <div class="plan-items-label">O que está incluso</div>
+        <div class="plan-item"><div class="plan-dot"></div><div class="plan-item-text">2 captações por mês (quinzenal)</div></div>
+        <div class="plan-item"><div class="plan-dot"></div><div class="plan-item-text">Até 2h por captação</div></div>
+        <div class="plan-item"><div class="plan-dot"></div><div class="plan-item-text">Valor reduzido por captação + constância garantida</div></div>
+
+        <div class="plan-sep"></div>
+        <div class="plan-delivery-label">Entrega mensal</div>
+        <div class="pills">
+          <span class="pill">12 reels editados</span>
+          <span class="pill">20 fotos tratadas</span>
+        </div>
+
+        <div class="plan-tip">Constância + previsibilidade. O melhor custo-benefício para quem quer crescer de verdade.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EQUIPMENT -->
+<section class="section" style="background: #0a0a0a;">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">Estrutura de trabalho</div>
+      <h2 class="section-title">Equipamentos profissionais</h2>
+      <p class="section-sub">Todo conteúdo é captado com equipamentos de alto padrão, garantindo qualidade visual de ponta.</p>
+    </div>
+
+    <div class="equip-grid">
+      <div class="equip-card">
+        <div class="equip-icon-wrap">📱</div>
+        <div>
+          <div class="equip-label">Câmera principal</div>
+          <div class="equip-name">iPhone 16 Pro Max</div>
+          <div class="equip-desc">Captação em 4K com sistema de câmera pro. Qualidade cinematográfica — sem câmera pesada, sem burocracia.</div>
+        </div>
+      </div>
+      <div class="equip-card">
+        <div class="equip-icon-wrap">💡</div>
+        <div>
+          <div class="equip-label">Iluminação</div>
+          <div class="equip-name">Iluminação Profissional</div>
+          <div class="equip-desc">Setup de iluminação dedicado para valorizar o produto, o ambiente e a identidade visual da sua marca em cada frame.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header center">
+      <div class="eyebrow">Como funciona</div>
+      <h2 class="section-title">Do sim ao conteúdo pronto</h2>
+      <p class="section-sub">Um processo claro, sem ruídos, do fechamento até a entrega final.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">01</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">WhatsApp</div>
+          <div class="step-title">Fechamento</div>
+          <div class="step-desc">Você confirma o plano escolhido, combinamos as datas e o pagamento é feito via Pix antes do início.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">02</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Alinhamento</div>
+          <div class="step-title">Briefing</div>
+          <div class="step-desc">Coleto tudo sobre o seu negócio, público e objetivos para alinhar o tom, a identidade e a linguagem visual.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">03</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Dia da captação</div>
+          <div class="step-title">Gravação no local</div>
+          <div class="step-desc">Chego com setup completo — iPhone 16 Pro Max e iluminação profissional — e conduzo toda a sessão de captação.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">04</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Pós-produção</div>
+          <div class="step-title">Edição dos conteúdos</div>
+          <div class="step-desc">Edito os reels e trato as fotos com a identidade e o tom da sua marca, prontos para publicar.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left">
+          <div class="step-num">05</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-tag">Google Drive</div>
+          <div class="step-title">Entrega & aprovação</div>
+          <div class="step-desc">Tudo entregue organizado no Drive. Você revisa, aprova e publica quando e onde quiser.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <div class="cta-eyebrow">Próximo passo</div>
+    <h2 class="cta-title">Pronta para começar?</h2>
+    <p class="cta-sub">Essa proposta foi criada com atenção ao que você realmente precisa. Me chama no WhatsApp e a gente fecha os detalhes.</p>
+    <a href="https://wa.me/55" class="cta-btn">
+      Quero fechar negócio
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <div class="cta-notice">Proposta válida por 15 dias · Pagamento via Pix antes do início</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 · Captação Profissional de Conteúdo · Todos os direitos reservados
+</footer>
+
+</body>
+</html>
